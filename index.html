@@ -8,17 +8,17 @@
   <title>Baraka Salaax — Maamulka Garoonka</title>
   <style>
     :root {
-      --bg: #eef2f1;
-      --surface: #ffffff;
-      --surface-soft: #f3f7f6;
-      --border: #d7e2df;
-      --text: #0f2421;
-      --muted: #5c736f;
-      --primary: #14332f;
-      --primary-hover: #0d221f;
-      --accent: #16a34a;
-      --danger: #dc2626;
-      --warn: #d97706;
+      --bg: #0b131e;
+      --surface: #132030;
+      --surface-soft: #192a3f;
+      --border: #263b54;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --accent: #4ade80;
+      --danger: #ef4444;
+      --warn: #f59e0b;
     }
 
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -27,34 +27,31 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
 
     .topbar {
-      background: linear-gradient(135deg, #1b433e 0%, #102623 100%);
+      background: linear-gradient(135deg, #14532d 0%, #0f2942 100%);
       color: #ffffff;
       padding: 20px 18px 22px;
-      box-shadow: 0 4px 16px rgba(15, 36, 33, 0.12);
+      border-bottom: 1px solid var(--border);
     }
 
     .wrap {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .brand-title {
       font-size: 22px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.2px;
     }
 
     .brand-sub {
       margin-top: 6px;
       font-size: 13.5px;
-      color: #cfe0dc;
+      color: #cbd5e1;
     }
 
     .tabs {
@@ -68,7 +65,7 @@
 
     .tab-btn {
       background: var(--surface);
-      color: var(--text);
+      color: var(--muted);
       border: 1px solid var(--border);
       padding: 10px 16px;
       border-radius: 999px;
@@ -97,7 +94,6 @@
       border-radius: 18px;
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(15, 36, 33, 0.04);
     }
 
     .card-title {
@@ -120,7 +116,7 @@
 
     .stat-box {
       background: var(--surface-soft);
-      border: 1px solid #e2ece9;
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 15px;
     }
@@ -133,10 +129,13 @@
 
     .stat-num {
       margin-top: 8px;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
-      color: var(--text);
+      color: var(--accent);
     }
+
+    .stat-num.neutral { color: var(--text); }
+    .stat-num.warn { color: var(--warn); }
 
     .empty-state {
       text-align: center;
@@ -157,7 +156,7 @@
       display: block;
       font-size: 13px;
       font-weight: 600;
-      color: #35504b;
+      color: #cbd5e1;
       margin-bottom: 6px;
     }
 
@@ -166,8 +165,8 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid #cad7d3;
-      background: #ffffff;
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--text);
       font-size: 15px;
       outline: none;
@@ -176,7 +175,6 @@
     .field input:focus,
     .field select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(20, 51, 47, 0.1);
     }
 
     .quick-times {
@@ -190,21 +188,23 @@
       background: var(--surface-soft);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 11px;
+      padding: 7px 12px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
+    .slot-chip.active,
     .slot-chip:hover {
       border-color: var(--primary);
-      background: #e3eeeb;
+      background: #183529;
+      color: #86efac;
     }
 
     .preview-box {
       background: var(--surface-soft);
-      border: 1px dashed #b9cbc6;
+      border: 1px dashed #3b5878;
       border-radius: 12px;
       padding: 12px 14px;
       display: flex;
@@ -216,9 +216,9 @@
     }
 
     .btn-primary {
-      background: #e6ecea;
+      background: var(--surface-soft);
       color: var(--text);
-      border: 1px solid #cfd9d6;
+      border: 1px solid var(--border);
       padding: 12px 18px;
       border-radius: 12px;
       font-size: 14.5px;
@@ -231,10 +231,6 @@
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
-    }
-
-    .btn-primary:hover {
-      background: #d7e2de;
     }
 
     .btn-primary.solid:hover {
@@ -250,12 +246,12 @@
       font-weight: 600;
     }
 
-    .btn-pay { background: #dcfce7; color: #166534; }
-    .btn-del { background: #fee2e2; color: #991b1b; }
+    .btn-pay { background: rgba(22, 163, 74, 0.2); color: #86efac; border: 1px solid rgba(22, 163, 74, 0.35); }
+    .btn-del { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
 
     .booking-item {
-      border: 1px solid #e2ece9;
-      background: #fafcfc;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
       border-radius: 14px;
       padding: 14px;
       margin-bottom: 10px;
@@ -275,8 +271,8 @@
       margin-left: 6px;
     }
 
-    .badge-paid { background: #dcfce7; color: #166534; }
-    .badge-due { background: #fef3c7; color: #92400e; }
+    .badge-paid { background: rgba(22, 163, 74, 0.22); color: #86efac; }
+    .badge-due { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
 
     .alert {
       padding: 11px 14px;
@@ -286,8 +282,8 @@
       display: none;
     }
     .alert.show { display: block; }
-    .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .alert-err { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .alert-ok { background: rgba(22, 163, 74, 0.18); color: #86efac; border: 1px solid rgba(22, 163, 74, 0.35); }
 
     @media (max-width: 560px) {
       .form-grid { grid-template-columns: 1fr; }
@@ -297,7 +293,7 @@
 <body>
   <header class="topbar">
     <div class="wrap">
-      <div class="brand">⚽ Baraka Salaax</div>
+      <div class="brand-title">⚽ Baraka Salaax</div>
       <div class="brand-sub">Maamulka garoonka • Adiga keliya ayaa maamulaya</div>
     </div>
   </header>
@@ -305,6 +301,7 @@
   <main class="wrap">
     <nav class="tabs" aria-label="Qaybaha app-ka">
       <button class="tab-btn active" data-tab="overview">Guudmar</button>
+      <button class="tab-btn" data-tab="reports">Xisaabaadka</button>
       <button class="tab-btn" data-tab="bookings">Ballamaha</button>
       <button class="tab-btn" data-tab="new">Ballan cusub</button>
       <button class="tab-btn" data-tab="settings">Kaydinta</button>
@@ -317,19 +314,19 @@
         <div class="stats-grid">
           <div class="stat-box">
             <div class="stat-label">Ballamaha maanta</div>
-            <div class="stat-num" id="statTodayCount">0</div>
+            <div class="stat-num neutral" id="statTodayCount">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Saacadaha toddobaadkan</div>
-            <div class="stat-num" id="statWeekHours">0</div>
+            <div class="stat-label">Saacadaha maanta</div>
+            <div class="stat-num neutral" id="statTodayHours">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Lacag la helay</div>
-            <div class="stat-num" id="statPaid">$0</div>
+            <div class="stat-label">Lacag la helay (Maanta)</div>
+            <div class="stat-num" id="statTodayPaid">$0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Haraaga lacagta</div>
-            <div class="stat-num" id="statDue">$0</div>
+            <div class="stat-label">Haraaga lacagta (Maanta)</div>
+            <div class="stat-num warn" id="statTodayDue">$0</div>
           </div>
         </div>
       </div>
@@ -365,28 +362,78 @@
             </select>
           </div>
           <div class="field full">
-            <button type="submit" class="btn-primary">Kaydi dejinta</button>
+            <button type="submit" class="btn-primary solid">Kaydi dejinta</button>
           </div>
         </form>
       </div>
     </section>
 
-    <!-- TAB 2: BALLAMAHA -->
+    <!-- TAB 2: XISAABAADKA TODDOBAADLAHA & BILLE AH -->
+    <section id="tab-reports" class="panel">
+      <div class="card">
+        <h2 class="card-title">Xisaabta Toddobaadlaha (Isniin – Axad)</h2>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Saacadaha toddobaadkan</div>
+            <div class="stat-num neutral" id="repWeekHours">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Dakhliga guud ee toddobaadka</div>
+            <div class="stat-num neutral" id="repWeekGross">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Lacag la helay (Toddobaadka)</div>
+            <div class="stat-num" id="repWeekPaid">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Haraaga maqan (Toddobaadka)</div>
+            <div class="stat-num warn" id="repWeekDue">$0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Xisaabta Bille Ah</span>
+          <input type="month" id="reportMonth" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13.5px;" />
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Saacadaha bisha</div>
+            <div class="stat-num neutral" id="repMonthHours">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Dakhliga guud ee bisha</div>
+            <div class="stat-num neutral" id="repMonthGross">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Lacag la helay (Bisha)</div>
+            <div class="stat-num" id="repMonthPaid">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Haraaga maqan (Bisha)</div>
+            <div class="stat-num warn" id="repMonthDue">$0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BALLAMAHA -->
     <section id="tab-bookings" class="panel">
       <div class="card">
         <div class="card-title">
           <span>Kalandarka & Ballamaha</span>
-          <input type="date" id="filterDate" style="padding:8px 12px;border-radius:10px;border:1px solid #cad7d3;font-size:14px;" />
+          <input type="date" id="filterDate" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;" />
         </div>
         <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
-          <button type="button" class="slot-chip" id="btnFilterDay">Maalinta la doortay</button>
+          <button type="button" class="slot-chip active" id="btnFilterDay">Maalinta la doortay</button>
           <button type="button" class="slot-chip" id="btnFilterAll">Dhammaan ballamaha</button>
         </div>
         <div id="allBookingsList"></div>
       </div>
     </section>
 
-    <!-- TAB 3: BALLAN CUSUB -->
+    <!-- TAB 4: BALLAN CUSUB -->
     <section id="tab-new" class="panel">
       <div class="card">
         <h2 class="card-title">Qor ballan cusub</h2>
@@ -394,7 +441,7 @@
         <form id="bookingForm" class="form-grid">
           <div class="field full">
             <label for="bTeam">Magaca kooxda / macmiilka</label>
-            <input type="text" id="bTeam" placeholder="Tusaale: Kooxda Banaadir" required />
+            <input type="text" id="bTeam" placeholder="Tusaale: Horsede" required />
           </div>
           <div class="field">
             <label for="bDate">Taariikhda</label>
@@ -408,6 +455,7 @@
               <button type="button" class="slot-chip" data-time="17:30">17:30</button>
               <button type="button" class="slot-chip" data-time="19:00">19:00</button>
               <button type="button" class="slot-chip" data-time="20:30">20:30</button>
+              <button type="button" class="slot-chip" data-time="21:00">21:00</button>
               <button type="button" class="slot-chip" data-time="22:00">22:00</button>
             </div>
           </div>
@@ -435,12 +483,12 @@
       </div>
     </section>
 
-    <!-- TAB 4: KAYDINTA -->
+    <!-- TAB 5: KAYDINTA -->
     <section id="tab-settings" class="panel">
       <div class="card">
-        <h2 class="card-title">Kaydinta & Xogta (Backup)</h2>
-        <p style="color:var(--muted);font-size:14px;margin-top:0;">
-          Xogta waxaa lagu keydiyaa qalabkan gudihiisa (`localStorage`). Waxaad samayn kartaa nuqul kayd ah (*JSON*) ama waad nadiifin kartaa.
+        <h2 class="card-title">Kaydinta & Backup (JSON)</h2>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:0;">
+          Xogta waxaa lagu keydiyaa qalabkan gudihiisa (`localStorage`). Waxaad samayn kartaa nuqul kayd ah (*JSON*) ama waad soo celin kartaa.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button type="button" class="btn-primary solid" id="btnExport">Soo dejiso Backup (JSON)</button>
@@ -455,7 +503,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "baraka_salaax_v2_data";
+    const STORAGE_KEY = "baraka_salaax_local_v1";
 
     const defaultState = {
       settings: {
@@ -469,7 +517,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("baraka_salaax_v3_data");
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         return {
@@ -485,7 +533,10 @@
     let bookingsFilterMode = "day";
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        settings: state.settings,
+        bookings: state.bookings
+      }));
       renderAll();
     }
 
@@ -502,6 +553,11 @@
       return `${Number.isInteger(num) ? num : num.toFixed(2)} ${state.settings.currency}`;
     }
 
+    function formatHours(h) {
+      const num = Number(h) || 0;
+      return Number.isInteger(num) ? String(num) : num.toFixed(1);
+    }
+
     function todayISO() {
       const now = new Date();
       const offset = now.getTimezoneOffset();
@@ -509,15 +565,22 @@
       return local.toISOString().split("T")[0];
     }
 
-    function getWeekStartISO() {
+    function getWeekRangeISO() {
       const now = new Date();
-      const day = now.getDay();
-      const diff = now.getDate() - day + (day === 0 ? -6 : 1);
-      const mon = new Date(now.setDate(diff));
-      return mon.toISOString().split("T")[0];
+      const offset = now.getTimezoneOffset();
+      const local = new Date(now.getTime() - offset * 60000);
+      const day = local.getUTCDay();
+      const diffToMon = day === 0 ? -6 : 1 - day;
+      const mon = new Date(local);
+      mon.setUTCDate(local.getUTCDate() + diffToMon);
+      const sun = new Date(mon);
+      sun.setUTCDate(mon.getUTCDate() + 6);
+      return {
+        start: mon.toISOString().split("T")[0],
+        end: sun.toISOString().split("T")[0]
+      };
     }
 
-    // Tabs navigation
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -527,14 +590,12 @@
       });
     });
 
-    // Quick time chips
     document.querySelectorAll(".slot-chip[data-time]").forEach((chip) => {
       chip.addEventListener("click", () => {
         document.getElementById("bTime").value = chip.dataset.time;
       });
     });
 
-    // Live price preview
     function updatePreview() {
       const hrs = parseFloat(document.getElementById("bHours").value) || 0;
       const total = hrs * (Number(state.settings.rate) || 0);
@@ -542,7 +603,6 @@
     }
     document.getElementById("bHours").addEventListener("input", updatePreview);
 
-    // Quick settings save
     document.getElementById("quickSettingsForm").addEventListener("submit", (e) => {
       e.preventDefault();
       state.settings = {
@@ -558,7 +618,6 @@
       setTimeout(() => alertEl.classList.remove("show"), 2500);
     });
 
-    // Add booking
     document.getElementById("bookingForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const alertBox = document.getElementById("bookingAlert");
@@ -591,13 +650,14 @@
       state.bookings.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
       document.getElementById("filterDate").value = date;
       bookingsFilterMode = "day";
+      document.getElementById("btnFilterDay").classList.add("active");
+      document.getElementById("btnFilterAll").classList.remove("active");
       saveState();
 
       document.getElementById("bTeam").value = "";
       document.getElementById("bHours").value = "1";
       updatePreview();
 
-      // Switch to bookings tab so user sees it right away
       document.querySelector('.tab-btn[data-tab="bookings"]').click();
     });
 
@@ -637,71 +697,90 @@
       `;
     }
 
+    function summarize(list) {
+      let hours = 0, gross = 0, paid = 0, due = 0;
+      for (const b of list) {
+        const h = Number(b.hours) || 0;
+        const amt = Number(b.amount) || 0;
+        hours += h;
+        gross += amt;
+        if (b.paid) paid += amt;
+        else due += amt;
+      }
+      return { hours, gross, paid, due };
+    }
+
     function renderAll() {
-      // Sync settings inputs
       document.getElementById("cfgRate").value = state.settings.rate;
       document.getElementById("cfgOpen").value = state.settings.openTime;
       document.getElementById("cfgClose").value = state.settings.closeTime;
       document.getElementById("cfgCurrency").value = state.settings.currency;
 
       const today = todayISO();
-      const weekStart = getWeekStartISO();
+      const week = getWeekRangeISO();
+      const selectedMonth = document.getElementById("reportMonth").value || today.slice(0, 7);
 
-      const todayBookings = state.bookings.filter((b) => b.date === today);
-      const weekHours = state.bookings
-        .filter((b) => b.date >= weekStart)
-        .reduce((sum, b) => sum + (Number(b.hours) || 0), 0);
+      const todayList = state.bookings.filter((b) => b.date === today);
+      const tSum = summarize(todayList);
+      document.getElementById("statTodayCount").textContent = todayList.length;
+      document.getElementById("statTodayHours").textContent = formatHours(tSum.hours);
+      document.getElementById("statTodayPaid").textContent = formatMoney(tSum.paid);
+      document.getElementById("statTodayDue").textContent = formatMoney(tSum.due);
 
-      const paidSum = state.bookings
-        .filter((b) => b.paid)
-        .reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+      const weekList = state.bookings.filter((b) => b.date >= week.start && b.date <= week.end);
+      const wSum = summarize(weekList);
+      document.getElementById("repWeekHours").textContent = formatHours(wSum.hours);
+      document.getElementById("repWeekGross").textContent = formatMoney(wSum.gross);
+      document.getElementById("repWeekPaid").textContent = formatMoney(wSum.paid);
+      document.getElementById("repWeekDue").textContent = formatMoney(wSum.due);
 
-      const dueSum = state.bookings
-        .filter((b) => !b.paid)
-        .reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+      const monthList = state.bookings.filter((b) => (b.date || "").startsWith(selectedMonth));
+      const mSum = summarize(monthList);
+      document.getElementById("repMonthHours").textContent = formatHours(mSum.hours);
+      document.getElementById("repMonthGross").textContent = formatMoney(mSum.gross);
+      document.getElementById("repMonthPaid").textContent = formatMoney(mSum.paid);
+      document.getElementById("repMonthDue").textContent = formatMoney(mSum.due);
 
-      document.getElementById("statTodayCount").textContent = todayBookings.length;
-      document.getElementById("statWeekHours").textContent = Number.isInteger(weekHours) ? weekHours : weekHours.toFixed(1);
-      document.getElementById("statPaid").textContent = formatMoney(paidSum);
-      document.getElementById("statDue").textContent = formatMoney(dueSum);
-
-      // Upcoming bookings (from today onwards)
       const upcoming = state.bookings.filter((b) => b.date >= today).slice(0, 5);
-      const upContainer = document.getElementById("upcomingList");
-      upContainer.innerHTML = upcoming.length
+      document.getElementById("upcomingList").innerHTML = upcoming.length
         ? upcoming.map(renderBookingRow).join("")
         : `<div class="empty-state">Weli ballan ma jirto.</div>`;
 
-      // Bookings tab list
       const selectedDate = document.getElementById("filterDate").value || today;
       const listToShow = bookingsFilterMode === "all"
         ? state.bookings
         : state.bookings.filter((b) => b.date === selectedDate);
 
-      const allContainer = document.getElementById("allBookingsList");
-      allContainer.innerHTML = listToShow.length
+      document.getElementById("allBookingsList").innerHTML = listToShow.length
         ? listToShow.map(renderBookingRow).join("")
-        : `<div class="empty-state">Ma jiro ballan u qoran maalintan.</div>`;
+        : `<div class="empty-state">Ma jiro ballan u qoran xulashadan.</div>`;
     }
+
+    document.getElementById("reportMonth").addEventListener("change", renderAll);
 
     document.getElementById("filterDate").addEventListener("change", () => {
       bookingsFilterMode = "day";
+      document.getElementById("btnFilterDay").classList.add("active");
+      document.getElementById("btnFilterAll").classList.remove("active");
       renderAll();
     });
 
     document.getElementById("btnFilterDay").addEventListener("click", () => {
       bookingsFilterMode = "day";
+      document.getElementById("btnFilterDay").classList.add("active");
+      document.getElementById("btnFilterAll").classList.remove("active");
       renderAll();
     });
 
     document.getElementById("btnFilterAll").addEventListener("click", () => {
       bookingsFilterMode = "all";
+      document.getElementById("btnFilterAll").classList.add("active");
+      document.getElementById("btnFilterDay").classList.remove("active");
       renderAll();
     });
 
-    // Export / Import / Clear
     document.getElementById("btnExport").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ settings: state.settings, bookings: state.bookings }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -718,10 +797,8 @@
         try {
           const imported = JSON.parse(reader.result);
           if (imported && Array.isArray(imported.bookings)) {
-            state = {
-              settings: { ...state.settings, ...(imported.settings || {}) },
-              bookings: imported.bookings
-            };
+            state.settings = { ...state.settings, ...(imported.settings || {}) };
+            state.bookings = imported.bookings;
             saveState();
             updatePreview();
             alert("Backup-kii si guul leh ayaa loo soo celiyay.");
@@ -740,10 +817,10 @@
       }
     });
 
-    // Init defaults
-    const today = todayISO();
-    document.getElementById("bDate").value = today;
-    document.getElementById("filterDate").value = today;
+    const initToday = todayISO();
+    document.getElementById("bDate").value = initToday;
+    document.getElementById("filterDate").value = initToday;
+    document.getElementById("reportMonth").value = initToday.slice(0, 7);
     updatePreview();
     renderAll();
   </script>
