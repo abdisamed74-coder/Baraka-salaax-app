@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Baraka Salaax" />
+  <title>Baraka Salaax — 5v5 Booking</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 20px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    .header { background: linear-gradient(135deg, #16a34a, #15803d); padding: 20px; border-radius: 14px; margin-bottom: 20px; }
+    .header h1 { margin: 0 0 6px; font-size: 24px; }
+    .header p { margin: 0; opacity: 0.92; font-size: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
+    .card .label { font-size: 13px; color: #94a3b8; }
+    .card .value { font-size: 22px; font-weight: 700; margin-top: 4px; color: #4ade80; }
+    form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-bottom: 20px; }
+    input, button { padding: 12px 14px; border-radius: 10px; border: 1px solid #334155; font-size: 15px; }
+    input { background: #0f172a; color: #f8fafc; }
+    button { background: #16a34a; color: #fff; font-weight: 600; border: none; cursor: pointer; }
+    button:hover { background: #15803d; }
+    .booking { display: flex; justify-content: space-between; align-items: center; background: #1e293b; border: 1px solid #334155; padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; }
+    .del { background: #dc2626; padding: 8px 12px; font-size: 13px; }
+    @media (max-width: 600px) { form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Baraka Salaax</h1>
+      <p>Maamulka Ballamaha 5v5 • Qiimaha: $10 / saac</p>
+    </div>
+
+    <div class="stats">
+      <div class="card">
+        <div class="label">Wadarta Saacadaha</div>
+        <div class="value" id="totalHours">0 saac</div>
+      </div>
+      <div class="card">
+        <div class="label">Wadarta Dakhliga</div>
+        <div class="value" id="totalRevenue">$0</div>
+      </div>
+    </div>
+
+    <form id="bookingForm">
+      <input type="text" id="teamName" placeholder="Magaca kooxda / ciyaaryahanka" required />
+      <input type="number" id="hours" placeholder="Saacadaha (tusaale: 1.5)" step="0.5" min="0.5" required />
+      <button type="submit">Kaydi Ballan</button>
+    </form>
+
+    <div id="list"></div>
+  </div>
+
+  <script>
+    const RATE = 10;
+    let bookings = JSON.parse(localStorage.getItem("barakaSalaaxBookings") || "[]");
+
+    function saveAndRender() {
+      localStorage.setItem("barakaSalaaxBookings", JSON.stringify(bookings));
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      let hoursSum = 0;
+
+      bookings.forEach((b, idx) => {
+        hoursSum += Number(b.hours);
+        const row = document.createElement("div");
+        row.className = "booking";
+        row.innerHTML = `
+          <div>
+            <strong>${b.team}</strong><br />
+            <small style="color:#94a3b8">${b.hours} saac • $${(b.hours * RATE).toFixed(2)}</small>
+          </div>
+          <button class="del" onclick="removeBooking(${idx})">Tirtir</button>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById("totalHours").textContent = `${hoursSum} saac`;
+      document.getElementById("totalRevenue").textContent = `$${(hoursSum * RATE).toFixed(2)}`;
+    }
+
+    function removeBooking(index) {
+      bookings.splice(index, 1);
+      saveAndRender();
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const team = document.getElementById("teamName").value.trim();
+      const hours = parseFloat(document.getElementById("hours").value);
+      if (!team || isNaN(hours) || hours <= 0) return;
+      bookings.unshift({ team, hours });
+      e.target.reset();
+      saveAndRender();
+    });
+
+    saveAndRender();
+  </script>
+</body>
+</html>
