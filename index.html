@@ -441,15 +441,15 @@
   <script>
     // Ku beddel xogtaada Supabase halkan:
     const SUPABASE_URL = "https://cjpukqmteyblgafivxnp.supabase.co"
-    const SUPABASE_ANON_KEY = "sb_publishable_NUuqPBzwTgqaYh9aY0q9kQ_kYe2WtX4"; 
+    const SUPABASE_ANON_KEY = "sb_publishable_NUuqPBzwTgqaYh9aY0q9kQ_kYe2WtX4" 
 
-    const LOCAL_KEY = "baraka_salaax_cloud_cache_v1";
-    const RATE_KEY = "baraka_salaax_hourly_rate_v1";
+    const LOCAL_KEY = "baraka_salaax_cloud_cache_v1"
+    const RATE_KEY = "baraka_salaax_hourly_rate_v1"
 
     const hasCloudConfig =
       SUPABASE_URL.startsWith("https://") &&
       !SUPABASE_URL.includes("PASTE_YOUR") &&
-      !SUPABASE_ANON_KEY.includes("PASTE_YOUR");
+      !SUPABASE_ANON_KEY.includes("PASTE_YOUR")
 
     const sbClient = hasCloudConfig
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
